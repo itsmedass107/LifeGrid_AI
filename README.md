@@ -1,145 +1,76 @@
 # LifeGrid AI
 
-**LifeGrid AI** is an Edge AI-powered emergency intelligence platform designed to improve safety inside educational institutions, offices, hospitals, laboratories, industries, and smart buildings.
-
-The platform continuously monitors environmental conditions using multiple IoT sensors and applies real-time AI-based sensor fusion to identify potential emergencies such as gas leaks, fire outbreaks, abnormal temperatures, poor air quality, and unauthorized human movement.
-
-Instead of relying only on cloud processing, LifeGrid AI performs the majority of inference locally on Qualcomm AI-enabled devices, allowing emergency situations to be detected within milliseconds while reducing latency and maintaining reliability even during network interruptions.
-
-The system also provides a modern Mission Control dashboard where administrators can monitor live devices, manage incidents, visualize buildings through a Digital Twin, and analyze historical data for better decision-making.
+**LifeGrid AI** is an Edge AI-powered emergency intelligence platform designed to improve safety in schools, colleges, hospitals, laboratories, industries, and public buildings. The system continuously monitors environmental conditions using IoT sensors and uses AI to detect hazards in real time. By combining hardware, edge computing, cloud synchronization, and an interactive dashboard, LifeGrid AI helps reduce emergency response time and provides actionable insights before incidents become critical.
 
 ---
 
 ## Features
 
-- Real-time emergency monitoring using multiple environmental sensors
-- AI-powered Sensor Fusion for accurate threat detection
-- Dynamic Threat Score generated using multiple sensor inputs
-- Interactive Mission Control Dashboard
-- Digital Twin visualization for building monitoring
-- Live Incident Management System
-- Device health monitoring and diagnostics
+- Real-time monitoring of environmental conditions
+- Live dashboard with sensor telemetry and threat analytics
+- AI-powered threat score calculation
+- Digital Twin visualization of monitored facilities
+- Incident management with priority-based alerts
+- Device management for connected gateways
 - Historical analytics and trend visualization
-- Edge AI inference using Qualcomm AI PC
-- Mobile emergency notifications using Snapdragon devices
-- Cloud synchronization for analytics and long-term storage
-- Explainable AI output for transparent decision making
+- Cloud synchronization for remote monitoring
+- Edge AI inference with low latency
+- Explainable AI recommendations for detected incidents
 
 ---
 
-## System Architecture
+## Hardware
 
-```
-Sensors
-(MQ2, MQ135, Flame, PIR, DHT22)
+LifeGrid AI supports the following hardware components:
 
-        │
+- Arduino UNO R4 WiFi / Qualcomm-supported development board
+- MQ2 Gas Sensor
+- MQ135 Air Quality Sensor
+- Flame Sensor
+- DHT22 Temperature and Humidity Sensor
+- PIR Motion Sensor
 
-Arduino UNO Q
-
-        │
-
-Qualcomm AI PC
-(Edge AI Inference)
-
-        │
-
-Sensor Fusion Engine
-
-        │
-
-Threat Score Generation
-
-        │
-
-FastAPI Backend
-
-        │
-
-Mission Control Dashboard
-
-        │
- ┌──────────────┬───────────────┬──────────────┐
- │              │               │              │
-Device Center Incident Center Digital Twin Analytics
- │
- │
-Snapdragon Mobile Alerts
-
-        │
-
-Qualcomm Cloud AI
-```
+The sensors continuously collect environmental data and transmit it to the backend for AI analysis.
 
 ---
 
-## Dashboard Modules
-
-- Mission Control Dashboard
-- Incident Center
-- Device Center
-- Digital Twin
-- Analytics
-- History
-- Admin Console
-- Settings
-
----
-
-## Technology Stack
+## Software Stack
 
 ### Frontend
 
 - React
 - TypeScript
 - Tailwind CSS
-- Framer Motion
-- React Query
-- Zustand
+- Vite
 
 ### Backend
 
-- Python
 - FastAPI
+- Python
 - SQLite
-- WebSocket
-- REST API
-
-### Hardware
-
-- Arduino UNO Q
-- MQ2 Gas Sensor
-- MQ135 Air Quality Sensor
-- Flame Sensor
-- PIR Motion Sensor
-- DHT22 Temperature & Humidity Sensor
+- WebSockets
 
 ### AI
 
+- Edge AI Threat Engine
 - Sensor Fusion
-- Threat Score Engine
 - Explainable AI
-- Edge AI Inference
+- Risk Scoring Model
 
 ---
 
-## Qualcomm Technologies Used
+## Project Structure
 
-### Qualcomm AI PC
-
-Runs the AI inference engine locally to perform sensor fusion and emergency prediction with minimal latency.
-
-### Arduino UNO Q
-
-Collects real-time environmental sensor data and streams it to the inference engine.
-
-### Snapdragon Mobile Platform
-
-Receives emergency alerts and allows responders to monitor incidents remotely.
-
-### Qualcomm Cloud AI
-
-Stores historical analytics, synchronizes reports, and supports future AI model improvements.
+```
+Life_Grid/
+│
+├── arduino/
+├── docs/
+├── lifegrid-backend/
+├── lifegrid-frontend/
+├── LICENSE
+└── README.md
+```
 
 ---
 
@@ -148,45 +79,65 @@ Stores historical analytics, synchronizes reports, and supports future AI model 
 ### Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/LifeGrid-AI.git
-cd LifeGrid-AI
+git clone https://github.com/itsmedass107/LifeGrid_AI.git
+
+cd Life_Grid
 ```
 
-### Install Frontend
+### Frontend
 
 ```bash
 cd lifegrid-frontend
+
 npm install
+
+npm run dev
 ```
 
-### Install Backend
+The frontend starts at
 
-```bash
-cd ../lifegrid-backend
-pip install -r requirements.txt
+```
+http://localhost:5173
 ```
 
 ---
 
-## Running the Project
+### Backend
 
-### Start Backend
+```bash
+cd lifegrid-backend
+
+python -m venv .venv
+```
+
+Windows
+
+```bash
+.venv\Scripts\activate
+```
+
+Linux / macOS
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the server
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-### Start Frontend
-
-```bash
-cd ../lifegrid-frontend
-npm run dev
-```
-
-The application will be available at:
+Backend API
 
 ```
-http://localhost:5173
+http://localhost:8000
 ```
 
 ---
@@ -195,58 +146,80 @@ http://localhost:5173
 
 ### Dashboard
 
-Monitor all connected devices and view the current AI-generated Threat Score.
+Displays live sensor values, connected devices, threat score, and recent incidents.
 
 ### Incident Center
 
-View active incidents, assign priorities, acknowledge emergencies, and track response status.
+Shows active incidents with severity levels, AI confidence, timestamps, and recommended actions.
 
 ### Device Center
 
-Monitor sensor health, connectivity, battery status, and telemetry from all deployed devices.
+Monitors the health and status of all connected gateways and sensors.
 
 ### Digital Twin
 
-Visualize the monitored building in an interactive 2.5D model and identify the exact location of emergencies.
+Provides a real-time visualization of the monitored environment and highlights affected areas.
 
 ### Analytics
 
-Analyze historical incidents, AI predictions, and environmental trends.
+Displays historical trends, AI performance metrics, and sensor statistics.
 
 ### History
 
-Review completed incidents and generate reports.
+Maintains an audit log of previous incidents and system events.
+
+### Settings
+
+Allows configuration of thresholds, alert preferences, and connected devices.
 
 ---
 
-## Project Structure
+## AI Workflow
 
-```
-LifeGrid-AI
-│
-├── arduino
-├── docs
-├── lifegrid-backend
-├── lifegrid-frontend
-├── README.md
-├── LICENSE
-└── requirements.txt
-```
+1. Sensors collect environmental data.
+2. Arduino processes the readings.
+3. Data is transmitted to the backend.
+4. Sensor Fusion combines all readings.
+5. AI calculates a Threat Score.
+6. Explainable AI generates reasoning.
+7. Dashboard updates in real time.
+8. Alerts are generated if thresholds are exceeded.
 
 ---
 
 ## Future Improvements
 
-- On-device TinyML model optimization
-- Offline emergency response mode
-- Voice-assisted emergency alerts
+- Qualcomm AI Hub model deployment
+- Snapdragon X Elite AI PC optimization
+- Mobile application
+- Offline Edge AI inference
+- Camera-based smoke and fire detection
+- Predictive maintenance
 - Multi-building deployment
-- Predictive maintenance for IoT devices
-- Drone-assisted emergency monitoring
-- Wearable integration for first responders
+
+---
+
+## Demo
+
+Demo screenshots are available inside the **docs/** folder.
+
+---
+
+## Team
+
+Team Name: Code Syndicate
+
+Members
+
+- Nikhil Dass
+- Mohamed Abdulla N
+- Netra V
+- Preethiga A T
 
 ---
 
 ## License
 
-MIT License
+This project is licensed under the MIT License.
+
+See the LICENSE file for more information.
