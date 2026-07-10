@@ -1,40 +1,38 @@
 # LifeGrid AI
 
-**LifeGrid AI** is an Edge AI-powered emergency intelligence platform designed to improve safety in schools, colleges, hospitals, laboratories, industries, and public buildings. The system continuously monitors environmental conditions using IoT sensors and uses AI to detect hazards in real time. By combining hardware, edge computing, cloud synchronization, and an interactive dashboard, LifeGrid AI helps reduce emergency response time and provides actionable insights before incidents become critical.
+LifeGrid AI is an Edge AI-based emergency monitoring platform that helps detect hazards such as gas leaks, fire, high temperature, poor air quality, and human movement inside buildings.
+
+The system collects data from multiple sensors connected to an Arduino, processes the data using AI, and displays the results on a real-time dashboard. The platform also provides incident management, device monitoring, analytics, and a Digital Twin view to help responders make faster decisions.
 
 ---
 
 ## Features
 
-- Real-time monitoring of environmental conditions
-- Live dashboard with sensor telemetry and threat analytics
-- AI-powered threat score calculation
-- Digital Twin visualization of monitored facilities
-- Incident management with priority-based alerts
-- Device management for connected gateways
-- Historical analytics and trend visualization
-- Cloud synchronization for remote monitoring
-- Edge AI inference with low latency
-- Explainable AI recommendations for detected incidents
+- Live sensor monitoring
+- AI-based Threat Score
+- Real-time dashboard
+- Incident management
+- Device monitoring
+- Digital Twin visualization
+- Historical analytics
+- Edge AI processing
+- Cloud synchronization
+- Explainable AI
 
 ---
 
-## Hardware
+## Hardware Used
 
-LifeGrid AI supports the following hardware components:
-
-- Arduino UNO R4 WiFi / Qualcomm-supported development board
+- Arduino UNO R4 WiFi
 - MQ2 Gas Sensor
 - MQ135 Air Quality Sensor
 - Flame Sensor
-- DHT22 Temperature and Humidity Sensor
+- DHT22 Temperature & Humidity Sensor
 - PIR Motion Sensor
-
-The sensors continuously collect environmental data and transmit it to the backend for AI analysis.
 
 ---
 
-## Software Stack
+## Software Used
 
 ### Frontend
 
@@ -48,26 +46,19 @@ The sensors continuously collect environmental data and transmit it to the backe
 - FastAPI
 - Python
 - SQLite
-- WebSockets
-
-### AI
-
-- Edge AI Threat Engine
-- Sensor Fusion
-- Explainable AI
-- Risk Scoring Model
+- WebSocket
 
 ---
 
 ## Project Structure
 
 ```
-Life_Grid/
+Life_Grid
 │
-├── arduino/
-├── docs/
-├── lifegrid-backend/
-├── lifegrid-frontend/
+├── arduino
+├── docs
+├── lifegrid-backend
+├── lifegrid-frontend
 ├── LICENSE
 └── README.md
 ```
@@ -76,68 +67,56 @@ Life_Grid/
 
 ## Installation
 
-### Clone the repository
+Clone the repository
 
 ```bash
 git clone https://github.com/itsmedass107/LifeGrid_AI.git
+```
 
+Go to the project folder
+
+```bash
 cd Life_Grid
 ```
 
-### Frontend
+---
+
+## Backend
+
+Open a terminal and run
 
 ```bash
-cd lifegrid-frontend
+cd Life_Grid\lifegrid-backend
+
+pip install -r requirements.txt
+
+python -m uvicorn app.main:app --reload
+```
+
+Backend runs on
+
+```
+http://localhost:8000
+```
+
+---
+
+## Frontend
+
+Open another terminal and run
+
+```bash
+cd Life_Grid\lifegrid-frontend
 
 npm install
 
 npm run dev
 ```
 
-The frontend starts at
+Frontend runs on
 
 ```
 http://localhost:5173
-```
-
----
-
-### Backend
-
-```bash
-cd lifegrid-backend
-
-python -m venv .venv
-```
-
-Windows
-
-```bash
-.venv\Scripts\activate
-```
-
-Linux / macOS
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-Start the server
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Backend API
-
-```
-http://localhost:8000
 ```
 
 ---
@@ -146,80 +125,55 @@ http://localhost:8000
 
 ### Dashboard
 
-Displays live sensor values, connected devices, threat score, and recent incidents.
+View live sensor values, AI Threat Score, and system status.
 
 ### Incident Center
 
-Shows active incidents with severity levels, AI confidence, timestamps, and recommended actions.
+Monitor active incidents and emergency alerts.
 
 ### Device Center
 
-Monitors the health and status of all connected gateways and sensors.
+Check the status of connected devices and sensors.
 
 ### Digital Twin
 
-Provides a real-time visualization of the monitored environment and highlights affected areas.
+Visualize the monitored building and incident locations.
 
 ### Analytics
 
-Displays historical trends, AI performance metrics, and sensor statistics.
+View historical sensor data and incident trends.
 
 ### History
 
-Maintains an audit log of previous incidents and system events.
+Access previous incidents and activity logs.
 
 ### Settings
 
-Allows configuration of thresholds, alert preferences, and connected devices.
+Configure the application and connected devices.
 
 ---
 
 ## AI Workflow
 
 1. Sensors collect environmental data.
-2. Arduino processes the readings.
-3. Data is transmitted to the backend.
-4. Sensor Fusion combines all readings.
-5. AI calculates a Threat Score.
-6. Explainable AI generates reasoning.
-7. Dashboard updates in real time.
-8. Alerts are generated if thresholds are exceeded.
+2. Arduino sends the data to the backend.
+3. AI analyzes the sensor readings.
+4. A Threat Score is generated.
+5. The dashboard updates in real time.
+6. Alerts are created when required.
 
 ---
 
 ## Future Improvements
 
-- Qualcomm AI Hub model deployment
-- Snapdragon X Elite AI PC optimization
 - Mobile application
-- Offline Edge AI inference
-- Camera-based smoke and fire detection
+- Offline Edge AI
+- Camera-based fire detection
+- Multi-building support
 - Predictive maintenance
-- Multi-building deployment
-
----
-
-## Demo
-
-Demo screenshots are available inside the **docs/** folder.
-
----
-
-## Team
-
-Team Name: Code Syndicate
-
-Members
-
-- Nikhil Dass
-- Mohamed Abdulla N
-- Netra V
-- Preethiga A T
 
 ---
 
 ## License
 
 This project is licensed under the MIT License.
-
-See the LICENSE file for more information.
