@@ -23,7 +23,7 @@ The system collects data from multiple sensors connected to an Arduino, processe
 
 ## Hardware Used
 
-- Arduino UNO R4 WiFi
+- Arduino UNO Q 
 - MQ2 Gas Sensor
 - MQ135 Air Quality Sensor
 - Flame Sensor
